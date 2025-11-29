@@ -1,0 +1,191 @@
+:root {
+    --pink-color: #F8BBD0; 
+    --white-color: #FFFFFF;
+    --gray-color: #555555;
+    --envelope-pink: #F48FB1;
+    --red-color: #E57373; 
+    --flame-color-inner: #FFD700; /* Zlatno žuta */
+    --flame-color-outer: #FFA500; /* Narandžasta */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif; 
+}
+
+/* --- WRAPPER I KOVERTA EFEKAT --- */
+.card-wrapper {
+    position: relative;
+    width: 300px; 
+    perspective: 1000px; 
+}
+
+.envelope-flap {
+    position: absolute; top: 50%; left: -15px; width: 30px; height: 30px;
+    background-color: var(--envelope-pink); transform: rotate(45deg);
+    border-radius: 5px; z-index: 1; box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card-container {
+    width: 100%; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 10px; overflow: hidden; position: relative; z-index: 2;
+}
+
+#card-top {
+    background-color: var(--white-color); min-height: 150px;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; position: relative; padding: 30px 20px 10px;
+    border-radius: 10px 10px 0 0;
+    
+    transform: translateY(100px); 
+    transition: transform 0.8s ease-out; 
+    z-index: 0; 
+}
+
+.card-wrapper.card-pulled-out #card-top {
+    transform: translateY(0); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+    z-index: 1; 
+}
+
+/* --- DONJI DEO (SARA) --- */
+.card-bottom {
+    background-color: var(--pink-color); color: var(--white-color);
+    min-height: 180px; padding: 10px 0; text-align: center;
+    cursor: pointer; user-select: none; position: relative; z-index: 3;
+    border-radius: 0 0 10px 10px; transition: background-color 0.2s ease;
+}
+
+.card-bottom:hover {
+    background-color: #F48FB1;
+}
+
+.multiscript-sara {
+    display: flex; flex-direction: column; justify-content: center; 
+    width: 100%; height: 100%; text-align: center; line-height: 1.1; 
+}
+
+.sara-latin { font-size: 32px; font-weight: bold; font-family: Arial, sans-serif; }
+.sara-cyrillic { font-size: 26px; font-family: 'Cormorant Garamond', serif; font-weight: 600; margin-top: 5px; }
+.sara-arabic { font-size: 30px; font-family: 'Noto Sans Arabic', sans-serif; font-weight: 700; direction: rtl; margin-top: 5px; }
+.sara-hebrew { font-size: 26px; font-family: 'Noto Sans Hebrew', sans-serif; font-weight: 700; direction: rtl; margin-top: 5px; }
+
+/* --- TEKST PORUKE (Poruka iznutra) --- */
+.message-text {
+    font-family: 'Cormorant Garamond', serif; 
+    position: absolute; 
+    top: 50%; /* KLJUČNO: Spušteno na 50% */
+    left: 50%; 
+    transform: translate(-50%, -50%); /* Održava centriranje relativno na novu top poziciju */
+    text-align: center; 
+    color: var(--gray-color); font-size: 20px; font-weight: 600; 
+    line-height: 1.2; white-space: pre-line; opacity: 0; transition: opacity 1s;
+    width: 100%;
+}
+
+.message-text.visible { opacity: 1; }
+#typed-message { display: inline-block; }
+
+
+/* --- SVEĆA I PLAMEN ANIMACIJA --- */
+.candle-container {
+    position: absolute;
+    top: 25px; /* KLJUČNO: Spušteno na 25px */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.candle {
+    width: 15px; height: 40px; background-color: #f5f5f5;
+    border: 1px solid #ccc; border-radius: 3px; position: relative;
+}
+
+.candle::before {
+    content: ''; position: absolute; top: -5px; left: 50%;
+    transform: translateX(-50%); width: 3px; height: 8px;
+    background-color: #333; border-radius: 1px;
+}
+
+.flame {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 15px;
+    background: radial-gradient(circle at 50% 100%, var(--flame-color-inner) 0%, var(--flame-color-outer) 50%, transparent 80%);
+    border-radius: 50% 50% 20% 20%; filter: drop-shadow(0 0 5px var(--flame-color-outer));
+    animation: flame-flicker 0.8s infinite alternate ease-in-out; /* KLJUČNO: Brža animacija za jači treptaj */
+    transform-origin: 50% 100%;
+}
+
+@keyframes flame-flicker {
+    0% {
+        transform: translateX(-50%) scaleY(1) rotate(0deg);
+        filter: drop-shadow(0 0 5px var(--flame-color-outer)) brightness(1);
+    }
+    20% { /* KLJUČNO: Više varijacija za jači treptaj */
+        transform: translateX(-48%) scaleY(0.9) rotate(2deg);
+        filter: drop-shadow(0 0 7px var(--flame-color-outer)) brightness(1.2);
+    }
+    40% {
+        transform: translateX(-53%) scaleY(1.1) rotate(-1deg);
+        filter: drop-shadow(0 0 4px var(--flame-color-outer)) brightness(0.9);
+    }
+    60% {
+        transform: translateX(-47%) scaleY(0.95) rotate(1.5deg);
+        filter: drop-shadow(0 0 6px var(--flame-color-outer)) brightness(1.1);
+    }
+    80% {
+        transform: translateX(-52%) scaleY(1.02) rotate(-0.5deg);
+        filter: drop-shadow(0 0 5px var(--flame-color-outer)) brightness(1);
+    }
+    100% {
+        transform: translateX(-50%) scaleY(1) rotate(0deg);
+        filter: drop-shadow(0 0 5px var(--flame-color-outer)) brightness(1);
+    }
+}
+
+
+/* --- POPUP / GREBALICA STILOVI (ostaju isti) --- */
+.popup-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); display: flex; justify-content: center;
+    align-items: center; z-index: 1000;
+}
+.popup-content {
+    background-color: var(--white-color); padding: 20px; border-radius: 10px;
+    width: 80%; max-width: 400px; min-height: 200px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative; overflow: hidden;
+}
+
+#scratch-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background-color: var(--red-color); color: var(--white-color);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 16px; font-weight: bold; text-align: center; cursor: crosshair;
+    user-select: none; transition: opacity 1s ease-out; z-index: 100; 
+}
+
+#scratch-layer.scratched { opacity: 0; pointer-events: none; }
+.hidden { display: none; }
+
+/* --- Vatromet Stilovi (ostaju isti) --- */
+.fireworks-effect {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 999;
+}
+
+.firework {
+    position: absolute;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(50); opacity: 0; }
+}
